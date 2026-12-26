@@ -1,4 +1,4 @@
-# Ten Weeks of Go Learning
+# Go Learning
 ## Installation (When Week 1 Complete (Not Current))
 
 Clone the repo and build the binary from the `Week` folder. E.g:
