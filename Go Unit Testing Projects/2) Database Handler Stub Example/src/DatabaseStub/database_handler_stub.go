@@ -1,14 +1,11 @@
 package DatabaseHandler
 
 type Order struct {
-	foodType  int
-	tableNum  int
-	orderTime int
+	int
 }
 
 type Database struct {
-	latestOrder Order
-	err         error
+	Orders []Order
 }
 
 func SaveOrder(d Database, o Order) string {
