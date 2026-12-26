@@ -53,7 +53,7 @@ func TestLoginExistingAccount(t *testing.T) {
 	FakeAccounts.Accounts[fakePlainEmail] = fakeHashedPass
 
 	// Act
-	result := FakeAccounts.Login(fakePlainEmail, "HelloWORLD")
+	result := FakeAccounts.Login(fakePlainEmail, fakePlainPass)
 
 	// Assert
 	if expected != result {
