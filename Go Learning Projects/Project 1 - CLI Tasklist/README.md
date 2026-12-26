@@ -1,7 +1,7 @@
 # Go Learning
 ## Installation (When Week 1 Complete (Not Current))
 
-Clone the repo and build the binary from the `Week` folder. E.g:
+Clone the repo and build the binary from the `Week` folder. E.g.
 
 ```console
 $ git clone https://github.com/TheMalevolentOne1/Ten-Weeks-of-Go.git
