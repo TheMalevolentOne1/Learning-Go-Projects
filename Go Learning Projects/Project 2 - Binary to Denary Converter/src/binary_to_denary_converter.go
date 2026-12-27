@@ -140,6 +140,8 @@ var ASCII = map[int]string{
 
 var binaryTable = [8]int{128, 64, 32, 16, 8, 4, 2, 1}
 
+const BYTESIZE = 8
+
 // Split into 8 bits splice
 func splitBinaryInto8Bits(b string) (bits []string) {
 	if len(b)%8 != 0 {
@@ -147,8 +149,8 @@ func splitBinaryInto8Bits(b string) (bits []string) {
 		return splitBinaryInto8Bits(b) // Recursively add padding if there isn't a sufficient quantity of bits.
 	}
 
-	for i := 0; i <= len(b); i += 8 {
-		end := min(i+8, len(b))
+	for i := 0; i <= len(b); i += BYTESIZE {
+		end := min(i+BYTESIZE, len(b))
 		bits = append(bits, b[i:end])
 	}
 
