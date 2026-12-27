@@ -141,12 +141,18 @@ var ASCII = map[int]string{
 var binaryTable = [8]int{128, 64, 32, 16, 8, 4, 2, 1}
 
 // Split into 8 bits splice
-func splitBinaryInto8Bits(b uint64) (bits []byte) {
-	for i := uint64(0); i <= (b / 8); i += 8 {
-		bits = append(bits, byte(b>>i))
+func splitBinaryInto8Bits(b string) (bits []string) {
+	if len(b)%8 != 0 {
+		b = "0" + b
+		return splitBinaryInto8Bits(b) // Recursively add padding if there isn't a sufficient quantity of bits.
 	}
 
-	fmt.Printf("0b%b", bits)
+	for i := 0; i <= len(b); i += 8 {
+		end := min(i+8, len(b))
+		bits = append(bits, b[i:end])
+	}
+
+	fmt.Printf("Binary: %s\n", strings.Join(bits, ""))
 	return
 }
 
@@ -160,7 +166,7 @@ func binaryToDenary(binary uint32) {
 
 // Verify is Arg 2 (0 = cwd, 1 = subcommand, 2 = binary/denary number)
 func isBinaryNumber() bool {
-
+	return false
 }
 
 func getSubcommand(args []string) (subcommand string, err error) {
@@ -200,7 +206,7 @@ CONVERTER.GO --OPTION (BINARY,DENARY) <BINARY/DENARY NUMBER>
 - converter.go --binary 1111 OR 0b1111 -> Denary: 15
 - converter.go --denary 15 -> Binary: 1111`)
 	case ("binary"): // returns denary
-		binaryToDenary()
+		splitBinaryInto8Bits(os.Args[2])
 	case ("denary"): // returns binary
 
 	default:
