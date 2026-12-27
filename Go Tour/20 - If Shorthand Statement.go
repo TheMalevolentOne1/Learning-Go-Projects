@@ -1,4 +1,4 @@
-package IfStatement
+package IfShorthandStatement
 
 // comment
 /* Multi-Line Comment */
