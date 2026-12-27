@@ -3,7 +3,7 @@ package NewtonRaphsonMethodChallenge
 import "fmt"
 
 /*
-Implement a *square root function*, given a number *x* we want to find the number *z* for which z^2 is most nearly *x*.
+Implement a *square root function*, given a number *x* we want to find the number *z* for which z^2 is most nearly **x**.
 Computers typically compute the square root of *x* using a loop. Starting with some guess *z*, which can be adjusted based on how close z^2 is to *x*, producing a better guess.
 
 z -= (z\*z - x) / (2*z)
@@ -13,7 +13,7 @@ Implement this in `func` Sqrt provided. A cecent starting point for z is 1, no m
 See how close to the answer is achieved for various values x (1, 2, 3, ...) and how quickly the guess improves.
 Hint: To declare and initialize a floating point value, give it floating point syntax or use a conversion:
 z := 1.0
-z := float64(1)
+z := float64(1)w
 */
 
 func sqrtRoot(x float64) {
