@@ -1,13 +1,13 @@
 package DoorMock
 
 type Door struct {
-	IsOpened bool
+	IsOpen bool
 }
 
 func Open(d *Door) {
-	d.IsOpened = true
+	d.IsOpen = true
 }
 
 func Close(d *Door) {
-	d.IsOpened = false
+	d.IsOpen = false
 }

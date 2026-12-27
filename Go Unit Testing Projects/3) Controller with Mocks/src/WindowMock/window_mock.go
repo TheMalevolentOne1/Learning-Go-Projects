@@ -1,13 +1,13 @@
 package WindowMock
 
 type Window struct {
-	isOpened bool
+	IsOpen bool
 }
 
 func Open(w *Window) {
-	w.isOpened = true
+	w.IsOpen = true
 }
 
 func Close(w *Window) {
-	w.isOpened = false
+	w.IsOpen = false
 }
