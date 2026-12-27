@@ -9,8 +9,6 @@ import (
 
 func TestRegisterNewAccount(t *testing.T) {
 	// Arrange
-	expected := true
-
 	testEmail := "test@test.com"
 	testPass := "HelloWorld"
 
@@ -19,9 +17,9 @@ func TestRegisterNewAccount(t *testing.T) {
 
 	if err != nil {
 		t.Fatalf("Registration Failed %v", err)
-	} else {
-		t.Log("Registration Successful.")
 	}
+
+	defer delete(FakeAccounts.Accounts, testEmail) // Clean-Up Test Email from Accounts.
 
 	// Assert
 	result := FakeAccounts.Login(testEmail, testPass)
@@ -32,33 +30,30 @@ func TestRegisterNewAccount(t *testing.T) {
 		t.Log("Login after Registration Successful.")
 	}
 
-	if result == expected {
-		t.Log("Login Registered and Validated.")
-	}
 }
 
 func TestLoginExistingAccount(t *testing.T) {
 	// Arrange
-	expected := true
-
 	fakePlainEmail := "test@test.com"
 	fakePlainPass := "Helloworld2"
 
-	fakeHashedPass, err := bcrypt.GenerateFromPassword([]byte(fakePlainPass), 0)
+	fakeHashedPass, err := bcrypt.GenerateFromPassword([]byte(fakePlainPass), bcrypt.DefaultCost)
 
 	if err != nil {
-		t.Fatalf("Bcrypt Hashing Failed.")
+		t.Fatalf("Bcrypt Hashing Failed: %v", err)
 	}
 
+	// add the test account into the accounts for login
 	FakeAccounts.Accounts[fakePlainEmail] = fakeHashedPass
+
+	defer delete(FakeAccounts.Accounts, fakePlainEmail) // Clean-Up Test Email from Accounts.
 
 	// Act
 	result := FakeAccounts.Login(fakePlainEmail, fakePlainPass)
 
 	// Assert
-	if expected != result {
+	if !result {
 		t.Error("Login Failed.")
-	} else {
-		t.Log("Login Successful.")
 	}
+
 }
