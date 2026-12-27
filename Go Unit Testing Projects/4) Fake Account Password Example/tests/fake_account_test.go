@@ -1,7 +1,7 @@
 package FakeAccountTests
 
 import (
-	FakeAccounts "FakeAccountsExample/FakeAccountsStore"
+	FakeAccounts "FakeAccountsExample/src"
 	"testing"
 
 	"golang.org/x/crypto/bcrypt"

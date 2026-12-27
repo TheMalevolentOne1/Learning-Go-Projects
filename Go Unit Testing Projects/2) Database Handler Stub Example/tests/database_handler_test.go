@@ -1,7 +1,7 @@
 package DatabaseHandlerTests
 
 import (
-	DatabaseHandler "DatabaseHandlerStubExample/DatabaseStub"
+	DatabaseHandler "DatabaseHandlerStubExample/src/DatabaseStub"
 	"testing"
 )
 

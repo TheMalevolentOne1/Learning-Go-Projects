@@ -1,7 +1,7 @@
 package ControllerTests
 
 import (
-	ControllerMock "ControllerExample/ControllerMock"
+	ControllerMock "ControllerExample/src/ControllerMock"
 	"testing"
 )
 

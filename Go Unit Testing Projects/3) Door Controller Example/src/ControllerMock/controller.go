@@ -1,8 +1,8 @@
 package ControllerMock
 
 import (
-	"ControllerExample/DoorMock"
-	"ControllerExample/WindowMock"
+	"ControllerExample/src/DoorMock"
+	"ControllerExample/src/WindowMock"
 )
 
 func OpenDoor() bool {

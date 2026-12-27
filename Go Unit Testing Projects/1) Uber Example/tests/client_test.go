@@ -1,7 +1,7 @@
 package ClientTest
 
 import (
-	APIStub "UberExample/APIStub"
+	APIStub "UberExample/src/APIStub"
 	"testing"
 )
 
