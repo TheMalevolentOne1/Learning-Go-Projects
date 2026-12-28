@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 )
 
@@ -143,10 +144,11 @@ var binaryTable = [8]int{128, 64, 32, 16, 8, 4, 2, 1}
 const BYTESIZE = 8
 
 // Split into 8 bits splice
-func splitBinaryInto8Bits(b string) (bits []string) {
+func splitBinary8bits(b string) (bits []string) {
+	// Recursively add padding if there isn't a full 8 bits.
 	if len(b)%8 != 0 {
 		b = "0" + b
-		return splitBinaryInto8Bits(b) // Recursively add padding if there isn't a sufficient quantity of bits.
+		return splitBinary8bits(b)
 	}
 
 	for i := 0; i <= len(b); i += BYTESIZE {
@@ -162,13 +164,34 @@ func splitBinaryInto8Bits(b string) (bits []string) {
 // for each number loop
 // i = 0, b = 0, then 255 - b = 255
 // i = 0, b = 1, then 255 - 128 etc until either 0 or negative, then convert to denary letter string.
-func binaryToDenary(binary uint32) {
+func binaryToDenary(b uint32) {
 	return
 }
 
 // Verify is Arg 2 (0 = cwd, 1 = subcommand, 2 = binary/denary number)
-func isBinaryNumber() bool {
-	return false
+func isBinaryNumber(s string) (result bool, err error) {
+	if s == "" {
+		result = false
+		err = errors.New("Binary Number is Blank.")
+		return
+	}
+
+	for i := range s {
+		num, err := strconv.Atoi(string(s[i]))
+
+		if err != nil {
+			result = false
+		}
+
+		if num == 0 || num == 1 {
+			continue
+		} else {
+			result = false
+		}
+	}
+
+	result = true
+	return
 }
 
 func getSubcommand(args []string) (subcommand string, err error) {
@@ -208,9 +231,38 @@ CONVERTER.GO --OPTION (BINARY,DENARY) <BINARY/DENARY NUMBER>
 - converter.go --binary 1111 OR 0b1111 -> Denary: 15
 - converter.go --denary 15 -> Binary: 1111`)
 	case ("binary"): // returns denary
-		splitBinaryInto8Bits(os.Args[2])
+		if len(os.Args) < 3 {
+			fmt.Println("No Binary Number Supplied.")
+			return
+		}
+
+		binaryNum := os.Args[2]
+
+		if strings.HasPrefix(binaryNum, "0b") {
+			binaryNum = binaryNum[2:]
+
+			if len(binaryNum) == 0 {
+				fmt.Println("'0b' needs a Binary Number after it to work!")
+				return
+			}
+		}
+
+		res, err := isBinaryNumber(binaryNum)
+
+		if err != nil {
+			fmt.Printf("Error: %s", err.Error())
+			return
+		}
+
+		if res {
+			splitBinary8bits(binaryNum)
+		} else {
+			fmt.Println("Error: Not Binary.")
+			return
+		}
 	case ("denary"): // returns binary
 
 	default:
+		fmt.Println("Unknown Option.")
 	}
 }
