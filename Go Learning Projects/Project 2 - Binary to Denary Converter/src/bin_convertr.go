@@ -139,24 +139,50 @@ var ASCII = map[int]string{
 	127: "DEL",
 }
 
+// 2^8|2^7|2^6|2^5|2^4|2^2|2^1|2^0
+// 128|64 |32 |16 |8  |4  |2  | 1
 var binaryTable = [8]int{128, 64, 32, 16, 8, 4, 2, 1}
 
 const BYTESIZE = 8
 
 // Split into 8 bits splice
-func splitBinary8bits(b string) (bits []string) { // TODO: Redundency why split string into 8 bits? then split into single bits? easier mentally but redundent given string -> 1 bits then just factor work with every 8 bits in denary and reset. Ugh. Too tired for this.
-	// Recursively add padding if there isn't a full 8 bits.
-	if len(b)%8 != 0 {
-		b = "0" + b
-		return splitBinary8bits(b)
+func padBinary(b string) string {
+	rem := len(b) % BYTESIZE
+
+	if rem == 0 {
+		return b
 	}
 
-	for i := 0; i <= len(b); i += BYTESIZE {
-		end := min(i+BYTESIZE, len(b))
-		bits = append(bits, b[i:end])
+	cut := len(b) - rem
+	return b[:cut] + strings.Repeat("0", BYTESIZE-rem) + b[cut:]
+}
+
+// Convert bit sequence into denary
+func bitsToDenary(bytes [][8]int) []int {
+	var denaryVals []int
+	var denary int
+
+	for _, bitSequence := range bytes {
+		denary = 0
+		for i, bit := range bitSequence {
+			if bit == 1 {
+				denary += binaryTable[i]
+			} else {
+				continue
+			}
+		}
+
+		fmt.Println(denary)
+		denaryVals = append(denaryVals, denary)
 	}
 
-	fmt.Printf("Binary: %s\n", strings.Join(bits, " "))
+	fmt.Println(denaryVals)
+
+	return denaryVals
+}
+
+// denaryToASCII ensures that the denary value
+func denaryToASCII(bitSequence [8]int) {
 	return
 }
 
@@ -170,6 +196,22 @@ denaryToASCII(value int) string
 binaryToDenary(bits []string) string as the coordinating function
 */
 
+func splitBinaryIntoBytes(bits string) [][8]int {
+	var bytesSplit [][8]int
+	var singleByteTemp [8]int
+
+	for i, bit := range bits {
+		singleByteTemp[i%8] = int(bit - '0')
+
+		if (i+1)%8 == 0 {
+			bytesSplit = append(bytesSplit, singleByteTemp)
+			singleByteTemp = [8]int{}
+		}
+	}
+
+	return bytesSplit
+}
+
 // Align the 8 bits to the Binary Table using the same place values i.e. index 0 is 128
 // for each number loop
 // i = 0, b = 0, then 255 - b = 255
@@ -178,25 +220,6 @@ func binaryToDenary(bits []string) {
 	// split the 8 bit slices into single bit splice with 8 positions then use 0 - 7 index as bit positions in the binary table
 	// the 0 padding should fill out any incomplete binary numbers before this stage
 
-	var bitStore [][8]int
-
-	for _, bitSequence := range bits {
-		if bitSequence == "" { // BUG FIX: empty bitSequence in Slice why?
-			continue
-		}
-
-		var singleBitsTemp = [8]int{} // clear every sequence.
-
-		for i, sBit := range bitSequence {
-			singleBitsTemp[i] = int(sBit - '0')
-		}
-
-		bitStore = append(bitStore, singleBitsTemp) // copy to bit store before next iteration
-	}
-
-	fmt.Println(bitStore) // Finally have the single bits separated.
-
-	return
 }
 
 // Verify is Arg 2 (0 = cwd, 1 = subcommand, 2 = binary/denary number)
@@ -281,8 +304,10 @@ CONVERTER.GO --OPTION (BINARY,DENARY) <BINARY/DENARY NUMBER>
 		}
 
 		if res {
-			bits := splitBinary8bits(binaryNum)
-			binaryToDenary(bits)
+			binaryNum = padBinary(binaryNum)
+			binBytes := splitBinaryIntoBytes(binaryNum)
+			bitsToDenary(binBytes)
+
 		} else {
 			fmt.Println("Error: Not Binary.")
 			return
