@@ -288,7 +288,7 @@ CONVERTER.GO --OPTION (BINARY,DENARY) <BINARY/DENARY NUMBER>
 			return
 		}
 	case ("denary"): // returns binary
-
+		fmt.Println("TODO: denaryToBinary")
 	default:
 		fmt.Println("Unknown Option.")
 	}
