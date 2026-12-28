@@ -144,7 +144,7 @@ var binaryTable = [8]int{128, 64, 32, 16, 8, 4, 2, 1}
 const BYTESIZE = 8
 
 // Split into 8 bits splice
-func splitBinary8bits(b string) (bits []string) {
+func splitBinary8bits(b string) (bits []string) { // TODO: Redundency why split string into 8 bits? then split into single bits? easier mentally but redundent given string -> 1 bits then just factor work with every 8 bits in denary and reset. Ugh. Too tired for this.
 	// Recursively add padding if there isn't a full 8 bits.
 	if len(b)%8 != 0 {
 		b = "0" + b
@@ -159,6 +159,16 @@ func splitBinary8bits(b string) (bits []string) {
 	fmt.Printf("Binary: %s\n", strings.Join(bits, " "))
 	return
 }
+
+/*
+TODO:
+Separate into HELPER FUNCTONS
+Recommended helpers:
+splitIntoBytes(bits []string) [][8]int
+bitsToDenary(bitSequence [8]int) int
+denaryToASCII(value int) string
+binaryToDenary(bits []string) string as the coordinating function
+*/
 
 // Align the 8 bits to the Binary Table using the same place values i.e. index 0 is 128
 // for each number loop
