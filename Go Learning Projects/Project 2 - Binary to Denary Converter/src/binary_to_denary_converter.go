@@ -156,7 +156,7 @@ func splitBinary8bits(b string) (bits []string) {
 		bits = append(bits, b[i:end])
 	}
 
-	fmt.Printf("Binary: %s\n", strings.Join(bits, ""))
+	fmt.Printf("Binary: %s\n", strings.Join(bits, " "))
 	return
 }
 
@@ -164,34 +164,50 @@ func splitBinary8bits(b string) (bits []string) {
 // for each number loop
 // i = 0, b = 0, then 255 - b = 255
 // i = 0, b = 1, then 255 - 128 etc until either 0 or negative, then convert to denary letter string.
-func binaryToDenary(b uint32) {
+func binaryToDenary(bits []string) {
+	// split the 8 bit slices into single bit splice with 8 positions then use 0 - 7 index as bit positions in the binary table
+	// the 0 padding should fill out any incomplete binary numbers before this stage
+
+	var bitStore [][8]int
+
+	for _, bitSequence := range bits {
+		if bitSequence == "" { // BUG FIX: empty bitSequence in Slice why?
+			continue
+		}
+
+		var singleBitsTemp = [8]int{} // clear every sequence.
+
+		for i, sBit := range bitSequence {
+			singleBitsTemp[i] = int(sBit - '0')
+		}
+
+		bitStore = append(bitStore, singleBitsTemp) // copy to bit store before next iteration
+	}
+
+	fmt.Println(bitStore) // Finally have the single bits separated.
+
 	return
 }
 
 // Verify is Arg 2 (0 = cwd, 1 = subcommand, 2 = binary/denary number)
-func isBinaryNumber(s string) (result bool, err error) {
+func isBinaryNumber(s string) (bool, error) {
 	if s == "" {
-		result = false
-		err = errors.New("Binary Number is Blank.")
-		return
+		return false, errors.New("Binary Number is Blank.")
 	}
 
 	for i := range s {
 		num, err := strconv.Atoi(string(s[i]))
 
 		if err != nil {
-			result = false
+			return false, err
 		}
 
-		if num == 0 || num == 1 {
-			continue
-		} else {
-			result = false
+		if num != 0 && num != 1 {
+			return false, fmt.Errorf("Error: Not a Binary Number at index: %d", i)
 		}
 	}
 
-	result = true
-	return
+	return true, nil
 }
 
 func getSubcommand(args []string) (subcommand string, err error) {
@@ -255,7 +271,8 @@ CONVERTER.GO --OPTION (BINARY,DENARY) <BINARY/DENARY NUMBER>
 		}
 
 		if res {
-			splitBinary8bits(binaryNum)
+			bits := splitBinary8bits(binaryNum)
+			binaryToDenary(bits)
 		} else {
 			fmt.Println("Error: Not Binary.")
 			return
